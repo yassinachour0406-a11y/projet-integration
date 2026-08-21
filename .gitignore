@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated / uploaded data
+uploads/*
+!uploads/.gitkeep
+outputs/*
+!outputs/.gitkeep
+rapports/*
+!rapports/.gitkeep
+*.accdb
+*.mdb
+*.accde
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
