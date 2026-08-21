@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Plateforme ETL de gestion des stages - Fusion, Intégration Talend et Analyse de données" />
+    <title>Gestion Stages ETL — Plateforme de Fusion &amp; Intégration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-brand-icon">⚡</div>
+            <div>
+                <h1>Gestion Stages</h1>
+                <span>Plateforme ETL</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-nav-item active" data-section="dashboard" id="nav-dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="fusion" id="nav-fusion">
+                <span class="nav-icon">🔀</span>
+                <span class="nav-text">Fusion des bases</span>
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="integration" id="nav-integration">
+                <span class="nav-icon">🗄️</span>
+                <span class="nav-text">Intégration MySQL</span>
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="analyse" id="nav-analyse">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Analyse des données</span>
+            </a>
+            <a href="#" class="sidebar-nav-item" data-section="config" id="nav-config">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Configuration</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">Serveur actif</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+
+        <!-- ===== DASHBOARD ===== -->
+        <div class="section-page active" id="section-dashboard">
+            <div class="page-header">
+                <h2>Dashboard</h2>
+                <p>Vue d'ensemble de vos données intégrées</p>
+            </div>
+
+            <div class="kpi-grid" id="kpiGrid">
+                <div class="kpi-card kpi-stages">
+                    <div class="kpi-icon">📋</div>
+                    <div class="kpi-value" id="kpiStages">—</div>
+                    <div class="kpi-label">Stages</div>
+                </div>
+                <div class="kpi-card kpi-etudiants">
+                    <div class="kpi-icon">🎓</div>
+                    <div class="kpi-value" id="kpiEtudiants">—</div>
+                    <div class="kpi-label">Étudiants</div>
+                </div>
+                <div class="kpi-card kpi-enseignants">
+                    <div class="kpi-icon">👨‍🏫</div>
+                    <div class="kpi-value" id="kpiEnseignants">—</div>
+                    <div class="kpi-label">Enseignants</div>
+                </div>
+                <div class="kpi-card kpi-societes">
+                    <div class="kpi-icon">🏢</div>
+                    <div class="kpi-value" id="kpiSocietes">—</div>
+                    <div class="kpi-label">Sociétés</div>
+                </div>
+            </div>
+
+            <div class="two-cols">
+                <div class="glass-card">
+                    <div class="card-title"><span class="title-icon">📁</span> Fichiers disponibles</div>
+                    <div class="card-subtitle">Bases Access unifiées prêtes pour l'intégration</div>
+                    <div id="dashboardFiles">
+                        <div class="empty-state">
+                            <div class="empty-icon">📂</div>
+                            <p>Chargement des fichiers…</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-title"><span class="title-icon">🔗</span> Connexion MySQL</div>
+                    <div class="card-subtitle">Statut de la base de données</div>
+                    <div id="dashboardMysql">
+                        <div class="empty-state">
+                            <div class="empty-icon">🔌</div>
+                            <p>Test de connexion en cours…</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== FUSION ===== -->
+        <div class="section-page" id="section-fusion">
+            <div class="page-header">
+                <h2>Fusion des bases Access</h2>
+                <p>Unifie plusieurs fichiers Access d'une même année en une seule base consolidée via le moteur Python</p>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title"><span class="title-icon">🔀</span> Nouvelle fusion</div>
+                <div class="card-subtitle">Sélectionnez l'année et les fichiers Access à fusionner</div>
+
+                <form id="formFusion">
+                    <div class="two-cols">
+                        <div class="form-group">
+                            <label class="form-label" for="annee">Année académique</label>
+                            <input type="text" class="form-control" id="annee" placeholder="ex: 2020_2021" required />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="fichiers">Fichiers Access (.accdb, .mdb)</label>
+                            <input class="form-control" type="file" id="fichiers" multiple accept=".accdb,.mdb,.accde" required />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="btnFusion">
+                        <span>🔀</span> Lancer la fusion Python
+                    </button>
+                </form>
+
+                <div id="resFusion"></div>
+            </div>
+        </div>
+
+        <!-- ===== INTEGRATION ===== -->
+        <div class="section-page" id="section-integration">
+            <div class="page-header">
+                <h2>Intégration dans MySQL</h2>
+                <p>Exécute le job Talend pour charger les bases unifiées dans votre serveur MySQL</p>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title"><span class="title-icon">🗄️</span> Exécuter le job Talend</div>
+                <div class="card-subtitle">Le job parcourt le dossier <code>outputs/</code> et intègre chaque base Access trouvée (dates, enseignants, sociétés, stages, étudiants)</div>
+
+                <div id="outputFilesList" class="mb-3"></div>
+
+                <form id="formIntegration">
+                    <button type="submit" class="btn btn-success btn-block" id="btnIntegration">
+                        <span>▶️</span> Exécuter le job Talend
+                    </button>
+                </form>
+
+                <!-- Progress -->
+                <div class="progress-container hidden" id="integrationProgress">
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar-fill animating" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-label">
+                        <span id="progressStep">Initialisation…</span>
+                        <span id="progressPct">0%</span>
+                    </div>
+                </div>
+
+                <!-- Console Output -->
+                <div class="console-container hidden" id="consoleContainer">
+                    <div class="console-header">
+                        <div class="console-title">
+                            <span>💻</span> Console Talend — Output
+                        </div>
+                        <div class="console-dots">
+                            <span class="dot-red"></span>
+                            <span class="dot-yellow"></span>
+                            <span class="dot-green"></span>
+                        </div>
+                    </div>
+                    <div class="console-body" id="consoleBody"></div>
+                </div>
+
+                <div id="resIntegration"></div>
+            </div>
+        </div>
+
+        <!-- ===== ANALYSE ===== -->
+        <div class="section-page" id="section-analyse">
+            <div class="page-header">
+                <h2>Analyse des données</h2>
+                <p>Visualisation et analyse des données intégrées dans MySQL</p>
+            </div>
+
+            <div id="analyseContent">
+                <div class="mb-3">
+                    <button class="btn btn-primary" id="btnRefreshAnalyse" onclick="chargerAnalyse()">
+                        <span>🔄</span> Charger les données
+                    </button>
+                </div>
+
+                <div class="kpi-grid" id="analyseKpis" style="display:none;"></div>
+
+                <div class="charts-grid" id="chartsGrid">
+                    <div class="chart-card">
+                        <div class="chart-title"><span>📈</span> Stages par année académique</div>
+                        <canvas id="chartStagesAnnee"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title"><span>🎓</span> Étudiants par année</div>
+                        <canvas id="chartEtudiantsAnnee"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title"><span>🏢</span> Top 10 sociétés (nombre de stages)</div>
+                        <canvas id="chartTopSocietes"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title"><span>👨‍🏫</span> Top 10 encadrants</div>
+                        <canvas id="chartTopEncadrants"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title"><span>🏢</span> Sociétés par année</div>
+                        <canvas id="chartSocietesAnnee"></canvas>
+                    </div>
+                </div>
+
+                <div id="analyseEmpty" class="glass-card" style="margin-top:20px; display:none;">
+                    <div class="empty-state">
+                        <div class="empty-icon">📉</div>
+                        <p>Aucune donnée disponible. Exécutez d'abord une fusion et une intégration Talend pour alimenter la base MySQL.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CONFIGURATION ===== -->
+        <div class="section-page" id="section-config">
+            <div class="page-header">
+                <h2>Configuration MySQL</h2>
+                <p>Paramètres de connexion au serveur MySQL utilisés par le job Talend et l'analyse</p>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-title"><span class="title-icon">⚙️</span> Paramètres de connexion</div>
+                <div class="card-subtitle">Ces paramètres sont passés au job Talend via <code>--context_param</code></div>
+
+                <form id="formConfig">
+                    <div class="config-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="cfgHost">Hôte MySQL</label>
+                            <input type="text" class="form-control" id="cfgHost" value="127.0.0.1" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="cfgPort">Port</label>
+                            <input type="text" class="form-control" id="cfgPort" value="3306" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="cfgDatabase">Base de données</label>
+                            <input type="text" class="form-control" id="cfgDatabase" value="gestion_stages" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="cfgUser">Utilisateur</label>
+                            <input type="text" class="form-control" id="cfgUser" value="root" />
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label" for="cfgPassword">Mot de passe</label>
+                            <div class="password-wrapper">
+                                <input type="password" class="form-control" id="cfgPassword" value="" />
+                                <button type="button" class="password-toggle" onclick="togglePassword()">👁️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 mt-3">
+                        <button type="submit" class="btn btn-primary" id="btnSaveConfig">
+                            <span>💾</span> Sauvegarder
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="testMysql()">
+                            <span>🔌</span> Tester la connexion
+                        </button>
+                    </div>
+                </form>
+
+                <div id="resConfig"></div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+// ---- Navigation ----
+const navItems = document.querySelectorAll('.sidebar-nav-item');
+const sections = document.querySelectorAll('.section-page');
+
+function navigateTo(sectionId) {
+    sections.forEach(s => s.classList.remove('active'));
+    navItems.forEach(n => n.classList.remove('active'));
+
+    const target = document.getElementById('section-' + sectionId);
+    const nav = document.querySelector(`[data-section="${sectionId}"]`);
+    if (target) target.classList.add('active');
+    if (nav) nav.classList.add('active');
+
+    // Load data on navigation
+    if (sectionId === 'dashboard') chargerDashboard();
+    if (sectionId === 'integration') chargerFichiersOutput();
+    if (sectionId === 'config') chargerConfig();
+}
+
+navItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateTo(item.dataset.section);
+    });
+});
+
+// ---- Dashboard ----
+async function chargerDashboard() {
+    // Load KPIs
+    try {
+        const res = await fetch('/api/analyse');
+        const data = await res.json();
+        if (data.success && data.data.kpis) {
+            const k = data.data.kpis;
+            animateNumber('kpiStages', k.total_stages || 0);
+            animateNumber('kpiEtudiants', k.total_etudiants || 0);
+            animateNumber('kpiEnseignants', k.total_enseignants || 0);
+            animateNumber('kpiSocietes', k.total_societes || 0);
+        }
+    } catch (e) {
+        document.getElementById('kpiStages').textContent = '—';
+        document.getElementById('kpiEtudiants').textContent = '—';
+        document.getElementById('kpiEnseignants').textContent = '—';
+        document.getElementById('kpiSocietes').textContent = '—';
+    }
+
+    // Load files
+    chargerFichiersDashboard();
+
+    // Test MySQL
+    testMysqlDashboard();
+}
+
+function animateNumber(elementId, target) {
+    const el = document.getElementById(elementId);
+    const duration = 800;
+    const start = performance.now();
+    const startVal = 0;
+
+    function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(startVal + (target - startVal) * eased).toLocaleString();
+        if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+}
+
+async function chargerFichiersDashboard() {
+    const container = document.getElementById('dashboardFiles');
+    try {
+        const res = await fetch('/api/job-status');
+        const data = await res.json();
+        if (data.success && data.fichiers.length > 0) {
+            let html = '<table class="file-table"><thead><tr><th>Fichier</th><th>Taille</th></tr></thead><tbody>';
+            data.fichiers.forEach(f => {
+                html += `<tr><td><span class="file-badge">📄 ${f.nom}</span></td><td>${f.taille_mo} Mo</td></tr>`;
+            });
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        } else {
+            container.innerHTML = '<div class="empty-state"><div class="empty-icon">📂</div><p>Aucun fichier fusionné. Allez dans "Fusion des bases" pour commencer.</p></div>';
+        }
+    } catch (e) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon">⚠️</div><p>Impossible de charger les fichiers.</p></div>';
+    }
+}
+
+async function testMysqlDashboard() {
+    const container = document.getElementById('dashboardMysql');
+    try {
+        const res = await fetch('/api/test-mysql');
+        const data = await res.json();
+        if (data.success) {
+            container.innerHTML = `
+                <div style="display:flex;align-items:center;gap:10px;padding:16px;">
+                    <span class="status-dot"></span>
+                    <div>
+                        <div style="color:var(--accent-success);font-weight:600;font-size:14px;">Connecté</div>
+                        <div style="color:var(--text-muted);font-size:12px;margin-top:2px;">${data.message}</div>
+                    </div>
+                </div>`;
+        } else {
+            container.innerHTML = `
+                <div style="padding:16px;">
+                    <div style="color:var(--accent-danger);font-weight:600;font-size:14px;">❌ Déconnecté</div>
+                    <div style="color:var(--text-muted);font-size:12px;margin-top:4px;">${data.message}</div>
+                    <button class="btn btn-outline btn-sm mt-3" onclick="navigateTo('config')">⚙️ Configurer</button>
+                </div>`;
+        }
+    } catch (e) {
+        container.innerHTML = '<div style="padding:16px;color:var(--accent-danger);">❌ Serveur inaccessible</div>';
+    }
+}
+
+// ---- Fusion ----
+document.getElementById('formFusion').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const resDiv = document.getElementById('resFusion');
+    const btn = document.getElementById('btnFusion');
+
+    const formData = new FormData();
+    formData.append('annee', document.getElementById('annee').value);
+
+    const files = document.getElementById('fichiers').files;
+    for (const file of files) {
+        formData.append('fichiers_accdb', file);
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Fusion en cours…';
+    resDiv.innerHTML = '<div class="alert alert-info">⏳ Traitement de fusion en cours…</div>';
+
+    try {
+        const response = await fetch('/api/fusion', { method: 'POST', body: formData });
+        const data = await response.json();
+
+        if (data.success) {
+            let statsHtml = '';
+            if (data.stats) {
+                const s = data.stats;
+                statsHtml = `
+                    <div class="stats-grid">
+                        <div class="stat-item"><div class="stat-value">${s.fichiers_sources}</div><div class="stat-label">Fichiers</div></div>
+                        <div class="stat-item"><div class="stat-value">${s.dates}</div><div class="stat-label">Dates</div></div>
+                        <div class="stat-item"><div class="stat-value">${s.societes}</div><div class="stat-label">Sociétés</div></div>
+                        <div class="stat-item"><div class="stat-value">${s.enseignants}</div><div class="stat-label">Enseignants</div></div>
+                        <div class="stat-item"><div class="stat-value">${s.stages}</div><div class="stat-label">Stages</div></div>
+                        <div class="stat-item"><div class="stat-value">${s.etudiants}</div><div class="stat-label">Étudiants</div></div>
+                    </div>`;
+            }
+            resDiv.innerHTML = `
+                <div class="alert alert-success">
+                    ✅ ${data.message}<br>
+                    <strong>Fichier :</strong> ${data.fichier_resultat}
+                </div>
+                ${statsHtml}`;
+        } else {
+            resDiv.innerHTML = `<div class="alert alert-danger">❌ ${data.message}</div>`;
+        }
+    } catch (err) {
+        resDiv.innerHTML = '<div class="alert alert-danger">❌ Erreur de connexion au serveur.</div>';
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>🔀</span> Lancer la fusion Python';
+    }
+});
+
+// ---- Integration ----
+async function chargerFichiersOutput() {
+    const container = document.getElementById('outputFilesList');
+    try {
+        const res = await fetch('/api/job-status');
+        const data = await res.json();
+        if (data.success && data.fichiers.length > 0) {
+            let html = `<div style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;">
+                <strong>${data.fichiers.length}</strong> fichier(s) trouvé(s) dans le dossier <code>outputs/</code> :</div>`;
+            html += '<table class="file-table"><thead><tr><th>Fichier</th><th>Taille</th></tr></thead><tbody>';
+            data.fichiers.forEach(f => {
+                html += `<tr><td><span class="file-badge">📄 ${f.nom}</span></td><td>${f.taille_mo} Mo</td></tr>`;
+            });
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        } else {
+            container.innerHTML = '<div class="alert alert-warning">⚠️ Aucun fichier .accdb trouvé dans outputs/. Lancez d\'abord une fusion.</div>';
+        }
+    } catch (e) {
+        container.innerHTML = '<div class="alert alert-danger">Impossible de lister les fichiers.</div>';
+    }
+}
+
+document.getElementById('formIntegration').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const resDiv = document.getElementById('resIntegration');
+    const btn = document.getElementById('btnIntegration');
+    const progressEl = document.getElementById('integrationProgress');
+    const consoleEl = document.getElementById('consoleContainer');
+    const consoleBody = document.getElementById('consoleBody');
+    const progressFill = document.getElementById('progressFill');
+    const progressStep = document.getElementById('progressStep');
+    const progressPct = document.getElementById('progressPct');
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Exécution en cours…';
+    resDiv.innerHTML = '';
+    consoleBody.innerHTML = '';
+    progressEl.classList.remove('hidden');
+    consoleEl.classList.remove('hidden');
+
+    // Simulate progress while waiting
+    let pct = 0;
+    const progressInterval = setInterval(() => {
+        if (pct < 90) {
+            pct += Math.random() * 8;
+            if (pct > 90) pct = 90;
+            progressFill.style.width = pct + '%';
+            progressPct.textContent = Math.round(pct) + '%';
+
+            if (pct < 15) progressStep.textContent = 'Initialisation du job…';
+            else if (pct < 30) progressStep.textContent = 'Lecture des fichiers Access…';
+            else if (pct < 45) progressStep.textContent = 'Préparation de l\'année…';
+            else if (pct < 55) progressStep.textContent = 'Import des dates…';
+            else if (pct < 65) progressStep.textContent = 'Import des enseignants…';
+            else if (pct < 75) progressStep.textContent = 'Import des stages…';
+            else if (pct < 85) progressStep.textContent = 'Import des étudiants…';
+            else progressStep.textContent = 'Fusion et contrôle…';
+        }
+    }, 500);
+
+    try {
+        const response = await fetch('/api/integration', { method: 'POST', body: new FormData() });
+        const data = await response.json();
+
+        clearInterval(progressInterval);
+        progressFill.style.width = '100%';
+        progressPct.textContent = '100%';
+        progressFill.classList.remove('animating');
+
+        // Parse and display logs in Talend style
+        const allLogs = (data.logs || '') + '\n' + (data.errors || '');
+        afficherLogsTalend(consoleBody, allLogs, data.success);
+
+        if (data.success) {
+            progressStep.textContent = 'Intégration terminée avec succès ✓';
+            resDiv.innerHTML = `<div class="alert alert-success">✅ ${data.message}</div>`;
+        } else {
+            progressStep.textContent = 'Erreur lors de l\'exécution ✗';
+            resDiv.innerHTML = `<div class="alert alert-danger">❌ ${data.message}</div>`;
+        }
+    } catch (err) {
+        clearInterval(progressInterval);
+        progressStep.textContent = 'Erreur de connexion';
+        resDiv.innerHTML = '<div class="alert alert-danger">❌ Erreur de connexion au serveur.</div>';
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>▶️</span> Exécuter le job Talend';
+    }
+});
+
+function afficherLogsTalend(container, rawLogs, success) {
+    const lines = rawLogs.split('\n').filter(l => l.trim());
+
+    if (lines.length === 0) {
+        addConsoleLine(container, 'INFO', 'system', success ? 'Job terminé sans sortie console.' : 'Aucune sortie — vérifiez que Java est installé et dans le PATH.', success ? 'log-info' : 'log-error');
+        return;
+    }
+
+    // Header
+    addConsoleLine(container, '', 'TALEND', '════════════════════════════════════════', 'log-header');
+    addConsoleLine(container, '', 'TALEND', '  TALEND OPEN STUDIO — Job Output', 'log-header');
+    addConsoleLine(container, '', 'TALEND', '════════════════════════════════════════', 'log-header');
+
+    const now = new Date();
+    lines.forEach((line, i) => {
+        const time = new Date(now.getTime() + i * 50);
+        const ts = time.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+
+        let cssClass = '';
+        let component = 'job';
+
+        // Detect component names from Talend output
+        if (/exception|error|erreur|failed|failure/i.test(line)) {
+            cssClass = 'log-error';
+            component = 'ERROR';
+        } else if (/warning|attention/i.test(line)) {
+            cssClass = 'log-warning';
+            component = 'WARN';
+        } else if (/success|succès|terminé|ok|done|completed/i.test(line)) {
+            cssClass = 'log-success';
+            component = 'OK';
+        } else if (/^[-=]{3,}|^base|^année|^fichier/i.test(line)) {
+            cssClass = 'log-info';
+            component = 'INFO';
+        } else if (/tRunJob|tFileList|tJava|tMysql|tMap|tInput|tOutput/i.test(line)) {
+            cssClass = 'log-info';
+            const match = line.match(/(tRunJob_\d+|tFileList_\d+|tJava_\d+|tMysql\w*|tMap_\d+)/i);
+            component = match ? match[1] : 'COMP';
+        } else {
+            component = 'OUT';
+        }
+
+        addConsoleLine(container, ts, component, line, cssClass);
+    });
+
+    // Footer
+    addConsoleLine(container, '', 'TALEND', '════════════════════════════════════════', 'log-header');
+    addConsoleLine(container, '', 'TALEND', success ? '  ✓ JOB COMPLETED SUCCESSFULLY' : '  ✗ JOB FAILED', success ? 'log-success' : 'log-error');
+    addConsoleLine(container, '', 'TALEND', '════════════════════════════════════════', 'log-header');
+
+    // Auto-scroll to bottom
+    container.scrollTop = container.scrollHeight;
+}
+
+function addConsoleLine(container, timestamp, component, message, cssClass) {
+    const line = document.createElement('div');
+    line.className = 'console-line ' + (cssClass || '');
+    line.innerHTML = `
+        ${timestamp ? `<span class="log-timestamp">[${timestamp}]</span>` : ''}
+        <span class="log-component">[${component}]</span>
+        <span class="log-message">${escapeHtml(message)}</span>`;
+    container.appendChild(line);
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// ---- Analyse ----
+let chartInstances = {};
+
+async function chargerAnalyse() {
+    const btn = document.getElementById('btnRefreshAnalyse');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Chargement…';
+
+    try {
+        const res = await fetch('/api/analyse');
+        const data = await res.json();
+
+        if (!data.success) {
+            document.getElementById('analyseEmpty').style.display = 'block';
+            document.getElementById('chartsGrid').style.display = 'none';
+            document.getElementById('analyseEmpty').querySelector('p').textContent = data.message;
+            return;
+        }
+
+        const d = data.data;
+        const hasData = (d.stages_par_annee && d.stages_par_annee.length > 0) ||
+                       (d.top_societes && d.top_societes.length > 0);
+
+        if (!hasData) {
+            document.getElementById('analyseEmpty').style.display = 'block';
+            document.getElementById('chartsGrid').style.display = 'none';
+            return;
+        }
+
+        document.getElementById('analyseEmpty').style.display = 'none';
+        document.getElementById('chartsGrid').style.display = 'grid';
+
+        // Chart.js global defaults for dark theme
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.borderColor = 'rgba(99, 102, 241, 0.1)';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        const gradientColors = [
+            'rgba(99, 102, 241, 0.8)',
+            'rgba(139, 92, 246, 0.8)',
+            'rgba(59, 130, 246, 0.8)',
+            'rgba(16, 185, 129, 0.8)',
+            'rgba(245, 158, 11, 0.8)',
+            'rgba(239, 68, 68, 0.8)',
+            'rgba(236, 72, 153, 0.8)',
+            'rgba(34, 211, 238, 0.8)',
+            'rgba(168, 85, 247, 0.8)',
+            'rgba(251, 146, 60, 0.8)',
+        ];
+
+        // Stages par année
+        createChart('chartStagesAnnee', 'bar',
+            (d.stages_par_annee || []).map(r => r.annee || 'N/A'),
+            (d.stages_par_annee || []).map(r => r.total),
+            'Stages', gradientColors[0]
+        );
+
+        // Étudiants par année
+        createChart('chartEtudiantsAnnee', 'line',
+            (d.etudiants_par_annee || []).map(r => r.annee || 'N/A'),
+            (d.etudiants_par_annee || []).map(r => r.total),
+            'Étudiants', gradientColors[3]
+        );
+
+        // Top sociétés
+        createHorizontalBarChart('chartTopSocietes',
+            (d.top_societes || []).map(r => truncate(r.societe, 25)),
+            (d.top_societes || []).map(r => r.total_stages),
+            'Stages', gradientColors
+        );
+
+        // Top encadrants
+        createHorizontalBarChart('chartTopEncadrants',
+            (d.top_encadrants || []).map(r => truncate(r.enseignant, 25)),
+            (d.top_encadrants || []).map(r => r.total),
+            'Stages encadrés', gradientColors.slice().reverse()
+        );
+
+        // Sociétés par année
+        createChart('chartSocietesAnnee', 'bar',
+            (d.societes_par_annee || []).map(r => r.annee || 'N/A'),
+            (d.societes_par_annee || []).map(r => r.total),
+            'Sociétés', gradientColors[4]
+        );
+
+    } catch (e) {
+        document.getElementById('analyseEmpty').style.display = 'block';
+        document.getElementById('chartsGrid').style.display = 'none';
+        document.getElementById('analyseEmpty').querySelector('p').textContent = 'Erreur de connexion au serveur.';
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>🔄</span> Charger les données';
+    }
+}
+
+function createChart(canvasId, type, labels, data, label, color) {
+    if (chartInstances[canvasId]) chartInstances[canvasId].destroy();
+
+    const ctx = document.getElementById(canvasId).getContext('2d');
+
+    const config = {
+        type: type,
+        data: {
+            labels: labels,
+            datasets: [{
+                label: label,
+                data: data,
+                backgroundColor: type === 'line' ? 'transparent' : color,
+                borderColor: color,
+                borderWidth: 2,
+                borderRadius: type === 'bar' ? 6 : 0,
+                fill: type === 'line',
+                tension: 0.4,
+                pointBackgroundColor: color,
+                pointBorderColor: '#0a0e1a',
+                pointBorderWidth: 2,
+                pointRadius: 5,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { display: false },
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: 'rgba(99, 102, 241, 0.06)' },
+                    ticks: { precision: 0 }
+                },
+                x: {
+                    grid: { display: false },
+                }
+            }
+        }
+    };
+
+    if (type === 'line') {
+        const gradient = ctx.createLinearGradient(0, 0, 0, 280);
+        gradient.addColorStop(0, color.replace('0.8', '0.3'));
+        gradient.addColorStop(1, color.replace('0.8', '0.02'));
+        config.data.datasets[0].backgroundColor = gradient;
+        config.data.datasets[0].fill = true;
+    }
+
+    chartInstances[canvasId] = new Chart(ctx, config);
+}
+
+function createHorizontalBarChart(canvasId, labels, data, label, colors) {
+    if (chartInstances[canvasId]) chartInstances[canvasId].destroy();
+
+    const ctx = document.getElementById(canvasId).getContext('2d');
+
+    chartInstances[canvasId] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: label,
+                data: data,
+                backgroundColor: colors.slice(0, data.length),
+                borderRadius: 6,
+                borderSkipped: false,
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: { display: false },
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    grid: { color: 'rgba(99, 102, 241, 0.06)' },
+                    ticks: { precision: 0 }
+                },
+                y: {
+                    grid: { display: false },
+                    ticks: { font: { size: 11 }, autoSkip: false }
+                }
+            }
+        }
+    });
+}
+
+function truncate(str, max) {
+    if (!str) return 'N/A';
+    return str.length > max ? str.substring(0, max) + '…' : str;
+}
+
+// ---- Config ----
+async function chargerConfig() {
+    try {
+        const res = await fetch('/api/mysql-config');
+        const data = await res.json();
+        if (data.success) {
+            document.getElementById('cfgHost').value = data.config.host || '';
+            document.getElementById('cfgPort').value = data.config.port || '';
+            document.getElementById('cfgDatabase').value = data.config.database || '';
+            document.getElementById('cfgUser').value = data.config.user || '';
+            document.getElementById('cfgPassword').value = data.config.password || '';
+        }
+    } catch (e) {}
+}
+
+document.getElementById('formConfig').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const resDiv = document.getElementById('resConfig');
+    const btn = document.getElementById('btnSaveConfig');
+
+    const config = {
+        host: document.getElementById('cfgHost').value,
+        port: document.getElementById('cfgPort').value,
+        database: document.getElementById('cfgDatabase').value,
+        user: document.getElementById('cfgUser').value,
+        password: document.getElementById('cfgPassword').value,
+    };
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Sauvegarde…';
+
+    try {
+        const res = await fetch('/api/mysql-config', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(config),
+        });
+        const data = await res.json();
+        resDiv.innerHTML = data.success
+            ? '<div class="alert alert-success">✅ Configuration sauvegardée.</div>'
+            : '<div class="alert alert-danger">❌ ' + data.message + '</div>';
+    } catch (e) {
+        resDiv.innerHTML = '<div class="alert alert-danger">❌ Erreur de connexion.</div>';
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>💾</span> Sauvegarder';
+    }
+});
+
+async function testMysql() {
+    const resDiv = document.getElementById('resConfig');
+    resDiv.innerHTML = '<div class="alert alert-info">🔌 Test de connexion en cours…</div>';
+
+    try {
+        const res = await fetch('/api/test-mysql');
+        const data = await res.json();
+        resDiv.innerHTML = data.success
+            ? '<div class="alert alert-success">✅ ' + data.message + '</div>'
+            : '<div class="alert alert-danger">❌ ' + data.message + '</div>';
+    } catch (e) {
+        resDiv.innerHTML = '<div class="alert alert-danger">❌ Serveur inaccessible.</div>';
+    }
+}
+
+function togglePassword() {
+    const input = document.getElementById('cfgPassword');
+    input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+// ---- Init ----
+document.addEventListener('DOMContentLoaded', () => {
+    chargerDashboard();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+[ {
+  "baseItem" : {
+    "id" : "_0540b1b6933c45b2a19bdaf72ef58b11",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "ProjetStages",
+    "version" : "Latest",
+    "type" : "routine"
+  }, {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q - annee_academique",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_185b6047ba864fa6b2ed9beb1e9071ff",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "built-in",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "ProjetStages",
+    "version" : "Latest",
+    "type" : "routine"
+  }, {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q - annee_academique",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_1cccc7167d304fdb859cc0eac8da4266",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "ProjetStages",
+    "version" : "Latest",
+    "type" : "routine"
+  }, {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q - annee_academique",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_566de6e2d141438d8610c9a0368467a1",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "StageIntegration",
+    "version" : "Latest",
+    "type" : "routine"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_84da7d6a7ae4470180ee41636e58cf67",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "ProjetStages",
+    "version" : "Latest",
+    "type" : "routine"
+  }, {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q - annee_academique",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_9SqvcJAeEfGBfqMOYHMrWA",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "built-in",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "GESTION_STAGES:_ae100fbfff8e4e6b987caf58f3d9fa0f",
+    "version" : "Latest",
+    "type" : "job"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_9cbc30a708c84456809aca608f0d6080",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "built-in",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "StageIntegrationFiable",
+    "version" : "Latest",
+    "type" : "routine"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_ae100fbfff8e4e6b987caf58f3d9fa0f",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "built-in",
+    "version" : "Latest",
+    "type" : "context"
+  }, {
+    "id" : "GESTION_STAGES:_0540b1b6933c45b2a19bdaf72ef58b11",
+    "version" : "Latest",
+    "type" : "job"
+  }, {
+    "id" : "GESTION_STAGES:_185b6047ba864fa6b2ed9beb1e9071ff",
+    "version" : "Latest",
+    "type" : "job"
+  }, {
+    "id" : "GESTION_STAGES:_1cccc7167d304fdb859cc0eac8da4266",
+    "version" : "Latest",
+    "type" : "job"
+  }, {
+    "id" : "GESTION_STAGES:_84da7d6a7ae4470180ee41636e58cf67",
+    "version" : "Latest",
+    "type" : "job"
+  }, {
+    "id" : "GESTION_STAGES:_ce461fe3ce1f452ba102cf3e180087b1",
+    "version" : "Latest",
+    "type" : "job"
+  }, {
+    "id" : "GESTION_STAGES:_eb16eee5979749c7b12f46453cbcb76f",
+    "version" : "Latest",
+    "type" : "job"
+  }, {
+    "id" : "ProjetStages",
+    "version" : "Latest",
+    "type" : "routine"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_ce461fe3ce1f452ba102cf3e180087b1",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "ProjetStages",
+    "version" : "Latest",
+    "type" : "routine"
+  }, {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q - annee_academique",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_eb16eee5979749c7b12f46453cbcb76f",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "ProjetStages",
+    "version" : "Latest",
+    "type" : "routine"
+  }, {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q - annee_academique",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_m7JyMI8eEfGob9h_40oB8Q",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q",
+    "version" : "Latest",
+    "type" : "property"
+  }, {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q - annee_academique",
+    "version" : "Latest",
+    "type" : "schema"
+  } ]
+}, {
+  "baseItem" : {
+    "id" : "_sPxWkI9XEfGob9h_40oB8Q",
+    "version" : "0.1",
+    "type" : "job"
+  },
+  "relatedItems" : [ {
+    "id" : "_l_Ju4I8cEfGob9h_40oB8Q",
+    "version" : "Latest",
+    "type" : "property"
+  } ]
+} ]

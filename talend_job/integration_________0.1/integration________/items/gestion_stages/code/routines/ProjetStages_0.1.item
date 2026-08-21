@@ -1,0 +1,66 @@
+package routines;
+
+import java.io.File;
+import java.text.Normalizer;
+import java.util.Date;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public final class ProjetStages {
+    private static final Pattern ANNEE = Pattern.compile("(20\\d{2})[^0-9]?(20\\d{2})");
+    private ProjetStages() {}
+
+    public static String nomFichier(String chemin, String valeur) {
+        if (chemin != null && !chemin.trim().isEmpty()) return new File(chemin.trim()).getName();
+        if (valeur != null && !valeur.trim().isEmpty()) return valeur.trim();
+        throw new IllegalArgumentException("Chemin Access vide");
+    }
+
+    public static String annee(String chemin, String valeur) {
+        String nom = nomFichier(chemin, null);
+        Matcher m = ANNEE.matcher(nom);
+        if (m.find()) return m.group(1) + "-" + m.group(2);
+        String n = nom.toLowerCase(Locale.ROOT);
+        if (n.matches(".*union[_ -]?1\\.accdb")) return "2020-2021";
+        if (n.matches(".*union[_ -]?2\\.accdb")) return "2021-2022";
+        if (valeur != null && valeur.matches("20\\d{2}-20\\d{2}")) return valeur;
+        throw new IllegalArgumentException("Année absente du nom : " + nom + ". Exemple : stages_2022_2023.accdb");
+    }
+
+    public static String sql(String valeur) {
+        return valeur == null ? "" : valeur.replace("'", "''");
+    }
+
+    public static String cleEnseignant(String cin, String identifiant, String email, String nom, String prenom, String annee, Long code) {
+        if (utile(cin)) return "CIN:" + normaliser(cin);
+        if (utile(identifiant)) return "ID:" + normaliser(identifiant);
+        if (utile(email)) return "MAIL:" + email.trim().toLowerCase(Locale.ROOT);
+        String n = normaliser((nom == null ? "" : nom) + " " + (prenom == null ? "" : prenom));
+        if (n.length() >= 3) return "NOM:" + n;
+        return "SOURCE:" + annee + ":" + (code == null ? "" : String.valueOf(code));
+    }
+
+    private static boolean utile(String valeur) {
+        String n = normaliser(valeur);
+        return n.length() >= 3 && !n.matches("0+");
+    }
+
+    private static String normaliser(String valeur) {
+        if (valeur == null) return "";
+        String n = Normalizer.normalize(valeur, Normalizer.Form.NFD).replaceAll("\\p{M}+", "");
+        return n.trim().toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9]+", " ").trim().replaceAll(" +", " ");
+    }
+
+    public static Date dateValide(Date d) {
+        if (d == null) return null;
+        @SuppressWarnings("deprecation") int an = d.getYear() + 1900;
+        return (an < 1900 || an > 2100) ? null : d;
+    }
+
+    public static int score(Object... valeurs) {
+        int s=0;
+        if (valeurs != null) for (Object v: valeurs) if (v != null && !String.valueOf(v).trim().isEmpty()) s++;
+        return s;
+    }
+}
